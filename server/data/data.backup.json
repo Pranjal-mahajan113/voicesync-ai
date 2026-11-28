@@ -1,0 +1,26 @@
+{
+  "projects": [
+    {
+      "id": "A",
+      "name": "Steel Frame",
+      "vendor": "Sharma Steel",
+      "plannedDate": "2026-12-05",
+      "deliveryDate": "2026-12-05"
+    },
+    {
+      "id": "B",
+      "name": "Machine Base",
+      "vendor": "Patil Metals",
+      "plannedDate": "2026-12-10",
+      "deliveryDate": "2026-12-10"
+    },
+    {
+      "id": "C",
+      "name": "Gate Fabrication",
+      "vendor": "Shree Traders",
+      "plannedDate": "2026-12-15",
+      "deliveryDate": "2026-12-15"
+    }
+  ],
+  "history": []
+}

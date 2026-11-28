@@ -1,0 +1,49 @@
+{
+  "projects": [
+    {
+      "id": "A",
+      "name": "Steel Frame",
+      "vendor": "Sharma Steel",
+      "plannedDate": "2026-12-05",
+      "deliveryDate": "2026-12-09"
+    },
+    {
+      "id": "B",
+      "name": "Machine Base",
+      "vendor": "Patil Metals",
+      "plannedDate": "2026-12-10",
+      "deliveryDate": "2026-12-10",
+      "materialReceived": true
+    },
+    {
+      "id": "C",
+      "name": "Gate Fabrication",
+      "vendor": "Shree Traders",
+      "plannedDate": "2026-12-15",
+      "deliveryDate": "2026-12-15"
+    }
+  ],
+  "history": [
+    {
+      "time": "2026-11-28T13:33:13.515Z",
+      "project": "B",
+      "intent": "RECEIVED",
+      "days": null,
+      "message": "Project B material received"
+    },
+    {
+      "time": "2026-11-28T13:32:52.600Z",
+      "project": "A",
+      "intent": "DELAY",
+      "days": 2,
+      "message": "Project A delivery moved 2 day(s): 2026-12-07 to 2026-12-09"
+    },
+    {
+      "time": "2026-11-28T13:32:09.317Z",
+      "project": "A",
+      "intent": "DELAY",
+      "days": 2,
+      "message": "Project A delivery moved 2 day(s): 2026-12-05 to 2026-12-07"
+    }
+  ]
+}
