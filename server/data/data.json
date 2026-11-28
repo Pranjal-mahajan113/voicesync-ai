@@ -12,7 +12,7 @@
       "name": "Machine Base",
       "vendor": "Patil Metals",
       "plannedDate": "2026-12-10",
-      "deliveryDate": "2026-12-10",
+      "deliveryDate": "2026-12-12",
       "materialReceived": true
     },
     {
@@ -20,10 +20,24 @@
       "name": "Gate Fabrication",
       "vendor": "Shree Traders",
       "plannedDate": "2026-12-15",
-      "deliveryDate": "2026-12-15"
+      "deliveryDate": "2026-12-17"
     }
   ],
   "history": [
+    {
+      "time": "2026-11-28T14:16:34.012Z",
+      "project": "B",
+      "intent": "DELAY",
+      "days": 2,
+      "message": "Project B delivery moved 2 day(s): 2026-12-10 to 2026-12-12"
+    },
+    {
+      "time": "2026-11-28T14:15:03.716Z",
+      "project": "C",
+      "intent": "DELAY",
+      "days": 2,
+      "message": "Project C delivery moved 2 day(s): 2026-12-15 to 2026-12-17"
+    },
     {
       "time": "2026-11-28T13:33:13.515Z",
       "project": "B",
