@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+/* Template wali font aur tabular numbers (dates ek line me seedhi dikhein) */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #ffffff;
+}
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
