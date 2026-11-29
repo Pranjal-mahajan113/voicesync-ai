@@ -5,7 +5,8 @@
       "name": "Steel Frame",
       "vendor": "Sharma Steel",
       "plannedDate": "2026-12-05",
-      "deliveryDate": "2026-12-09"
+      "deliveryDate": "2026-12-09",
+      "materialReceived": true
     },
     {
       "id": "B",
@@ -24,6 +25,13 @@
     }
   ],
   "history": [
+    {
+      "time": "2026-11-29T04:09:35.438Z",
+      "project": "A",
+      "intent": "RECEIVED",
+      "days": null,
+      "message": "Project A material received"
+    },
     {
       "time": "2026-11-28T14:16:34.012Z",
       "project": "B",

@@ -1,30 +1,45 @@
-const PROJECT_WORDS = ['project', 'प्रोजेक्ट'];
+// ---- Shabdon ki lists ----
 
+// "project" kaise likha ja sakta hai (mic alag spelling bhi likhta hai)
+const PROJECT_WORDS = ['project', 'प्रोजेक्ट', 'प्रोजैक्ट', 'प्रोजेक्‍ट'];
+
+// Project ka letter (English, Hindi aur mic ki aam spellings)
 const LETTERS = new Map([
-  ['a', 'A'], ['b', 'B'], ['c', 'C'],
-  ['ए', 'A'], ['बी', 'B'], ['सी', 'C'],
+  ['a', 'A'], ['ay', 'A'], ['ए', 'A'], ['ऐ', 'A'],
+  ['b', 'B'], ['bee', 'B'], ['बी', 'B'],
+  ['c', 'C'], ['see', 'C'], ['si', 'C'], ['सी', 'C'],
 ]);
-const DELAY_WORDS = new Set([
-  'late', 'delay', 'delayed', 'deri', 'der', 'लेट', 'देर', 'देरी',
-]);
+
+// Delay ke hisse. Ye shabd ke ANDAR bhi dhundhe jate hain,
+// isliye mic ki thodi alag spelling bhi pakdi jati hai.
+const DELAY_STEMS = [
+  'late', 'delay', 'deri',
+  'लेट', 'देर',
+  'डिले', 'डीले', 'दिले', 'डिलै',
+];
 
 const RECEIVED_PHRASES = [
-  'aa gaya', 'aa gayi', 'mil gaya', 'received', 'आ गया', 'मिल गया',
+  'aa gaya', 'aa gayi', 'mil gaya', 'received',
+  'आ गया', 'आ गई', 'मिल गया', 'मिल गई', 'आगया',
 ];
-const DAY_WORDS = new Set(['din', 'dino', 'day', 'days', 'दिन']);
+
+const DAY_WORDS = new Set(['din', 'dino', 'day', 'days', 'दिन', 'दिनों', 'दिनो']);
 
 const NUMBER_WORDS = new Map([
-  ['ek', 1], ['one', 1], ['एक', 1],
-  ['do', 2], ['two', 2], ['दो', 2],
-  ['teen', 3], ['three', 3], ['तीन', 3],
-  ['char', 4], ['chaar', 4], ['four', 4], ['चार', 4],
-  ['paanch', 5], ['panch', 5], ['five', 5], ['पांच', 5],
-  ['chhe', 6], ['six', 6], ['छह', 6],
+  ['ek', 1], ['one', 1], ['एक', 1], ['वन', 1],
+  ['do', 2], ['two', 2], ['दो', 2], ['टू', 2],
+  ['teen', 3], ['three', 3], ['तीन', 3], ['थ्री', 3],
+  ['char', 4], ['chaar', 4], ['four', 4], ['चार', 4], ['फोर', 4],
+  ['paanch', 5], ['panch', 5], ['five', 5], ['पांच', 5], ['पाँच', 5],
+  ['chhe', 6], ['six', 6], ['छह', 6], ['छः', 6],
   ['saat', 7], ['seven', 7], ['सात', 7],
   ['aath', 8], ['eight', 8], ['आठ', 8],
   ['nau', 9], ['nine', 9], ['नौ', 9],
   ['das', 10], ['ten', 10], ['दस', 10],
 ]);
+
+// ---- Chhote helper functions ----
+
 // Text ko chhote shabdon me todta hai
 function splitWords(text) {
   return text.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
@@ -39,15 +54,18 @@ function findProject(words) {
   }
   return null;
 }
-function findIntent(words) {
-  // Pehle delay check hota hai, taaki "late ho gaya" received na samjha jaye
-  if (words.some((w) => DELAY_WORDS.has(w))) return 'DELAY';
 
+function findIntent(words) {
   const sentence = ` ${words.join(' ')} `;
+
+  // Pehle delay check hota hai, taaki "late ho gaya" received na samjha jaye
+  if (DELAY_STEMS.some((s) => sentence.includes(s))) return 'DELAY';
+
   if (RECEIVED_PHRASES.some((p) => sentence.includes(` ${p} `))) return 'RECEIVED';
 
   return null;
 }
+
 // Shabd ko number banata hai: "2" -> 2, "do" -> 2, "random" -> null
 function toNumber(word) {
   if (/^\d+$/.test(word)) return Number(word);
@@ -65,9 +83,15 @@ function findDays(words) {
   return null;
 }
 
+// ---- Main functions ----
+
 function parseCommand(text) {
   const words = splitWords(text);
-  return { project: findProject(words), intent: findIntent(words), days: findDays(words) };
+  return {
+    project: findProject(words),
+    intent: findIntent(words),
+    days: findDays(words),
+  };
 }
 
 function resolveCommand(text, context = {}) {
@@ -106,4 +130,4 @@ function resolveCommand(text, context = {}) {
   return { status: 'CONFIRM', message, data };
 }
 
-module.exports = { parseCommand ,resolveCommand};
+module.exports = { parseCommand, resolveCommand };
